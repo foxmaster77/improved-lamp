@@ -1,0 +1,8 @@
+PLAY.html
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
+.env
+.env.*

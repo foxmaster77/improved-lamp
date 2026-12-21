@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>APEX RUSH • Hill Drive — Day 02</title>
+<link rel="preload" as="image" href="peaks.webp"><link rel="stylesheet" href="race.css">
+</head><body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="solo" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2q0-6 8-6t8 6v2Z"/></symbol>
+<symbol id="pair" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.7"/><path d="M2 21v-2a7 6 0 0 1 14 0v2ZM16 4a3.5 3.5 0 0 1 0 7m2 3q4 1 4 7"/></symbol>
+<symbol id="pad" viewBox="0 0 24 24"><path d="M7 5h10q4 0 5.4 11.2c.4 3-2.2 4.5-4.5 2L15 15H9l-3 3.2c-2 2-5 1.2-4.4-2Q3 5 7 5Z"/><path d="M5.5 10.3h4m-2-2v4m8-.7h.3m2-2.3h.3"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13 1 5 5m0-5-5 5"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13-1q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M3 22V3h18v13H3"/><path fill="currentColor" stroke="none" d="M3 3h4.5v4.33H3zm9 0h4.5v4.33H12zM7.5 7.33H12v4.34H7.5zm9 0H21v4.34h-4.5zM3 11.67h4.5V16H3zm9 0h4.5V16H12z"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v4c0 12-12 12-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7M12 16v5m-5 0h10"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M14 2 4 14h7l-1 8 10-12h-7Z"/></symbol>
+</svg>
+<main id="home">
+<div id="art"></div><canvas id="weather"></canvas><div class="shade"></div>
+<header><div class="brand"><svg viewBox="0 0 50 29"><path fill="currentColor" stroke="none" d="M0 29 14 0h9L9 29zm13 0L27 0h9L22 29zm13 0L40 0h10L36 29Z"/></svg>BACK TO BASICS <b>DAY 02</b></div>
+<nav><button id="light" aria-label="Daylight" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span>Daylight</span></button><button id="explore" aria-label="Route map"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg><span>Route map</span></button><button id="help"><svg><use href="#pad"/></svg><span>Controls</span></button>
+<button id="audio" aria-label="Toggle sound"><svg><use href="#sound"/></svg></button><button id="full" aria-label="Full screen"><svg><use href="#expand"/></svg></button></nav></header>
+<section id="menu">
+<svg class="wordmark" viewBox="0 0 457 190" role="img" aria-label="Apex Rush">
+<g transform="translate(44 1) skewX(-13)" fill-rule="evenodd" fill="#fff">
+<path d="M0 89 30 0H95V89H63V73H38L33 89ZM45 51H63V21H54Z
+M101 89V0H182L196 14V50L182 64H133V89ZM133 24V41H164V24Z
+M202 0H295L290 24H234V33H284L280 55H234V65H292L286 89H202Z
+M293 89 327 43 298 0H335L350 24 365 0H403L368 44 400 89H361L346 63 330 89Z"/>
+<path fill="#ffcb05" transform="translate(0 96)" d="M0 89V0H83L96 13V47L82 58 101 89H64L48 62H32V89ZM32 23V40H64V23Z
+M102 0H134V64H165V0H197V75L183 89H116L102 75Z
+M203 89V65H265V56L216 51 203 38V14L217 0H299L294 24H235V32L284 37 297 50V75L283 89Z
+M304 89V0H336V31H368V0H400V89H368V57H336V89Z"/>
+</g></svg>
+<div class="region">NORTH BENGAL <em></em> <span lang="bn">উত্তরবঙ্গ</span></div><div class="modes"><button id="tour" aria-pressed="true">Explore</button><button id="one" aria-pressed="false"><svg><use href="#solo"/></svg>Race</button><button id="two" aria-pressed="false"><svg><use href="#pair"/></svg>Split</button></div>
+<button id="start" class="hot"><svg><use href="#flag"/></svg><i>Start Drive</i><kbd>ENTER ↵</kbd></button>
+<div class="garage"><button id="vehicle" title="Change car (G)"><b>Bengal Taxi</b><svg><use href="#next"/></svg></button><button id="finishPaint" title="Change paint (V)" aria-label="Change car paint"><span></span><b>Obsidian</b><svg><use href="#next"/></svg></button></div>
+</section>
+<footer><div class="best"><svg><use href="#trophy"/></svg>Personal Best <strong id="record">--:--.---</strong></div>
+<div class="selector"><button aria-label="Previous route" id="left"><svg><use href="#prev"/></svg></button>
+<div class="route" aria-live="polite"><div><small id="distance"></small><h2 id="routeName"></h2></div><button aria-label="Select starting point" id="pick"><svg id="map" viewBox="0 0 120 54"></svg></button></div>
+<button aria-label="Next route" id="right"><svg><use href="#next"/></svg></button></div></footer>
+</main>
+<main id="play" hidden><canvas id="road"></canvas><button aria-label="Change camera" id="camera"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button><button aria-label="Switch lighting" id="sun" title="Lighting (L)"></button><button id="beams" title="High beams (B)" aria-label="High beams" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5Q22 4 22 12T11 19Q7 12 11 5Z M2 7H7 M1 12H6 M2 17H7"/></svg></button><button aria-label="Pause" id="stop"><svg><use href="#pause"/></svg></button><div id="tripTools" hidden><button id="stopsBtn" aria-label="Explore map (M)"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg></button><button id="uturn" aria-label="Turn around (U)"><svg viewBox="0 0 24 24"><path d="M19 21V9a7 7 0 0 0-14 0v9m-4-5 4 5 4-5"/></svg></button></div><div id="touch"></div>
+<div id="reel" hidden><input type="range" id="scrub" aria-label="Replay position" min="0" max="1000" step="1" value="0">
+<div><button id="playClip">Pause</button><button id="speedClip">Auto</button><button id="angleClip">Camera</button><button id="focusClip">P1</button><button id="backClip">Back</button></div></div></main>
+<dialog id="dialog"><button id="exit" aria-label="Close"><svg><use href="#close"/></svg></button><small id="eyebrow"></small><h1 id="title"></h1><div id="detail"></div><div id="actions"></div></dialog>
+<script src="routes.js"></script><script src="sim.js"></script><script src="compatible.js"></script><script src="motion.js"></script><script src="night.js"></script><script src="world.js"></script><script src="explore.js"></script><script src="game.js"></script><script src="replay.js"></script>
+</body></html>
