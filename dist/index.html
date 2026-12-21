@@ -17,7 +17,7 @@
 <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
 <symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M14 2 4 14h7l-1 8 10-12h-7Z"/></symbol>
 </svg>
-<main id="home">
+<main id="home" inert aria-busy="true">
 <div id="art"></div><canvas id="weather"></canvas><div class="shade"></div>
 <header><div class="brand"><svg viewBox="0 0 50 29"><path fill="currentColor" stroke="none" d="M0 29 14 0h9L9 29zm13 0L27 0h9L22 29zm13 0L40 0h10L36 29Z"/></svg>BACK TO BASICS <b>DAY 02</b></div>
 <nav><button id="light" aria-label="Daylight" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span>Daylight</span></button><button id="explore" aria-label="Route map"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg><span>Route map</span></button><button id="help"><svg><use href="#pad"/></svg><span>Controls</span></button>
@@ -35,7 +35,7 @@ M203 89V65H265V56L216 51 203 38V14L217 0H299L294 24H235V32L284 37 297 50V75L283 
 M304 89V0H336V31H368V0H400V89H368V57H336V89Z"/>
 </g></svg>
 <div class="region">NORTH BENGAL <em></em> <span lang="bn">উত্তরবঙ্গ</span></div><div class="modes"><button id="tour" aria-pressed="true">Explore</button><button id="one" aria-pressed="false"><svg><use href="#solo"/></svg>Race</button><button id="two" aria-pressed="false"><svg><use href="#pair"/></svg>Split</button></div>
-<button id="start" class="hot"><svg><use href="#flag"/></svg><i>Start Drive</i><kbd>ENTER ↵</kbd></button>
+<button id="start" class="hot" disabled><svg><use href="#flag"/></svg><i>Start Drive</i><kbd>ENTER ↵</kbd></button>
 <div class="garage"><button id="vehicle" title="Change car (G)"><b>Bengal Taxi</b><svg><use href="#next"/></svg></button><button id="finishPaint" title="Change paint (V)" aria-label="Change car paint"><span></span><b>Obsidian</b><svg><use href="#next"/></svg></button></div>
 </section>
 <footer><div class="best"><svg><use href="#trophy"/></svg>Personal Best <strong id="record">--:--.---</strong></div>
@@ -47,5 +47,77 @@ M304 89V0H336V31H368V0H400V89H368V57H336V89Z"/>
 <div id="reel" hidden><input type="range" id="scrub" aria-label="Replay position" min="0" max="1000" step="1" value="0">
 <div><button id="playClip">Pause</button><button id="speedClip">Auto</button><button id="angleClip">Camera</button><button id="focusClip">P1</button><button id="backClip">Back</button></div></div></main>
 <dialog id="dialog"><button id="exit" aria-label="Close"><svg><use href="#close"/></svg></button><small id="eyebrow"></small><h1 id="title"></h1><div id="detail"></div><div id="actions"></div></dialog>
-<script src="routes.js"></script><script src="sim.js"></script><script src="compatible.js"></script><script src="motion.js"></script><script src="night.js"></script><script src="world.js"></script><script src="explore.js"></script><script src="game.js"></script><script src="replay.js"></script>
+<style>
+#boot{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:17px;text-align:center;padding:24px;color:white;background:radial-gradient(ellipse at 65% 60%,#153248,#050d15 75%);font:600 16px barlow,system-ui,sans-serif}
+#boot[hidden]{display:none}
+#boot strong{font:italic 900 clamp(48px,11vw,96px)/.95 barlow-condensed,Impact,sans-serif;letter-spacing:-.03em}
+#boot b{color:#ffcb05}
+#boot progress{accent-color:#ffcb05;width:min(320px,72vw);height:7px}
+#boot a{display:inline-block;color:#ffcb05;margin:8px;padding:12px}
+#boot a:first-child{background:#ffcb05;color:#07111c;text-decoration:none;border-radius:5px}
+</style>
+<section id="boot" aria-label="Starting Apex Rush">
+ <strong>APEX <b>RUSH</b></strong>
+ <progress aria-label="Loading files" id="meter" value="0" max="21"></progress>
+ <div id="notice" role="status">Loading North Bengal…</div>
+ <noscript>JavaScript is required to play.</noscript>
+ <div id="recovery" hidden><a id="retry" href="">Retry</a><a id="backup" href="rescue.html">Play backup version</a></div>
+</section>
+<script>
+const startup=(()=>{
+ const el=id=>document.getElementById(id);
+ const boot=el('boot'),meter=el('meter'),notice=el('notice'),homeScreen=el('home');
+ let failed=false,finished=false;
+ const timeout=setTimeout(()=>{
+  notice.textContent='Still loading. You can wait or retry.';
+  el('recovery').hidden=false;
+ },15000);
+ function fail(message){
+  if(finished||failed)return;
+  failed=true;
+  clearTimeout(timeout);
+  notice.textContent=message;
+  meter.hidden=true;
+  el('recovery').hidden=false;
+ }
+ function onError(event){
+  if(event.target.tagName==='SCRIPT')fail('Could not load '+event.target.src.split('/').pop().split('?')[0]+'.');
+  else if(event.error||event.message)fail('The game could not start in this browser.');
+ }
+ function keyGuard(e){if(e.target.tagName!=='A')e.stopImmediatePropagation()}
+ function progress(){
+  if(failed||finished)return;
+  meter.value++;
+  if(meter.value===9)notice.textContent='Preparing cars and roads…';
+ }
+ function ready(){
+  if(failed||finished)return;
+  finished=true;
+  clearTimeout(timeout);
+  removeEventListener('error',onError,true);
+  removeEventListener('keydown',keyGuard,true);
+  document.removeEventListener('load',scriptLoad,true);
+  meter.value=meter.max;
+  homeScreen.removeAttribute('inert');
+  homeScreen.removeAttribute('aria-busy');
+  el('start').disabled=false;
+  boot.hidden=true;
+ }
+ function scriptLoad(e){if(e.target.tagName==='SCRIPT')progress()}
+ addEventListener('error',onError,true);
+ addEventListener('keydown',keyGuard,true);
+ document.addEventListener('load',scriptLoad,true);
+ el('retry').onclick=e=>{e.preventDefault();location.reload()};
+ return {progress,ready,fail};
+})();
+</script>
+<script defer src="routes.js?v=2"></script>
+<script defer src="sim.js?v=2"></script>
+<script defer src="compatible.js?v=2"></script>
+<script defer src="motion.js?v=2"></script>
+<script defer src="night.js?v=2"></script>
+<script defer src="world.js?v=2"></script>
+<script defer src="explore.js?v=2"></script>
+<script defer src="game.js?v=2"></script>
+<script defer src="replay.js?v=2"></script>
 </body></html>

@@ -5,7 +5,21 @@ const pic=file=>{const i=new Image;i.src=file+'.webp';return i};
 const bazaar=pic('bazaar'),dash=pic('dash');
 const train=pic('train'),props=pic('hills'),sky=pic('peaks'),tree=pic('pine');
 const walkers=pic('walk'),pines=[],tea=[];
-const assets=Promise.all([engine,document.fonts.load("700 24px bangla"),...[train,bazaar,dash,props,tree,sky,steeringWheel,walkers].map(i=>i.decode())]).then(()=>{
+// A missing webfont should use the system font, never stall the drive.
+document.fonts?.load('700 24px bangla').catch(()=>{});
+async function decodeScenery(i){
+ try{
+  if(i.decode)await i.decode();
+  else if(!i.complete)await new Promise((resolve,reject)=>{i.onload=resolve;i.onerror=reject});
+  if(!i.naturalWidth)throw Error('Empty image');
+  startup.progress();
+ }catch(error){
+  const file=i.src.startsWith('data:')?'scenery':i.src.split('/').pop();
+  startup.fail('Could not load '+file+'.');
+  throw error;
+ }
+}
+const assets=Promise.all([engine,...[train,bazaar,dash,props,tree,sky,steeringWheel,walkers].map(decodeScenery)]).then(()=>{
  for(let i=0;i<4;i++){
   const a=surface(540,540),g=a.getContext('2d');
   g.filter=['brightness(.92) saturate(1.36)','sepia(.26) brightness(.83)','saturate(.75) brightness(.74)','brightness(1.21) sepia(.3)'][i];
@@ -21,6 +35,8 @@ const assets=Promise.all([engine,document.fonts.load("700 24px bangla"),...[trai
  }
  initMaterials();initNight();
 });
+// A download can reject before deferred scripts have all executed.
+assets.catch(error=>startup.fail('Could not load the cars or scenery.'));
 let lens=2;
 // Road coordinates are metres, with the forward tangent in the XZ plane.
 function survey(r){

@@ -14,6 +14,8 @@ def script(m):
     code=code.replace('const r=await fetch(file);if(!r.ok)throw Error(file);return r.arrayBuffer()',"""return Uint8Array.from(atob(localAssets[file].split(',')[1]),ch=>ch.charCodeAt(0)).buffer""")
     assert 'fetch(' not in code
     return '<script>'+code+'</script>\n'
-html=re.sub(r'<script src="(.*?)"></script>',script,html)
+html=re.sub(r'<script defer src="([^"?]+)\?v=\d+"></script>',script,html)
+html=html.replace('<a id="backup" href="rescue.html">Play backup version</a>', '')
+assert '<script defer' not in html and 'localAssets[' in html
 html=html.replace('<script>','<script>const localAssets='+json.dumps(data)+'</script>\n<script>',1)
 Path('PLAY.html').write_text(html)

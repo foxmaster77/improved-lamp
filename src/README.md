@@ -44,3 +44,9 @@ The JavaScript compatibility renderer in dist/compatible.js was generated with B
 ## Foggy Night
 
 The first visit starts in Foggy Night. L cycles the three lighting modes, F selects Foggy Night and B changes beam range during a night race or replay. The lighting selection is saved on the device. The two players share lighting and beam settings. Sharp-bend cues use the sampled course heading and the speed of each driver. The fog effect combines depth fading, animated noise bands and projected lighting. It is a visual effect with no change to tyre grip.
+
+## Loading and recovery
+
+Start becomes available after the first menu frame renders. A missing font uses a system fallback. If the WebAssembly download fails or takes over five seconds the bundled JavaScript renderer takes over. Slow connections show recovery options after 15 seconds while downloads can continue.
+
+The backup page embeds all required scripts, fonts, images, models and both renderers. After changing game code or assets, run `python src/offline.py` and copy `PLAY.html` to `dist/rescue.html` before publishing. Test in a separate copy with `night.js` missing. The loader should name the failed file, and **Play backup version** should load a working menu and drive without it.

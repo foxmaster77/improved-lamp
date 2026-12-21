@@ -158,11 +158,10 @@ function controls(){
   $('touch').append(row)
  }
 }
-async function start(event){
+function start(){
+ if(!loaded||$('start').disabled)return;
  const cruise=exploring;
- if(state==='loading')return;
- unlock();tone();state='loading';dlg.close();$('start').querySelector('i').textContent='Loading';
- try{await assets}catch{home();modal('Load failed','Apex Rush','<p>Reload to retry loading the race scenery.</p>',[['Reload',()=>location.reload()]]);return}
+ unlock();tone();dlg.close();
  updateMode();keys.clear();
  session=cruise?exploreRoad(tracks,route,startAt,false,garage):race(tracks[route],mode,startAt);
  session.cars[0].model=garage;
@@ -285,7 +284,22 @@ function frame(ms){
   weather.style.opacity=1
  }
 }
-assets.then(()=>{loaded=true}).catch(()=>{});
+// Do not enable Start until scripts have run and a complete frame can be drawn.
+document.addEventListener('DOMContentLoaded',async()=>{
+ try{
+  await assets;
+  if(typeof recordFrame!=='function')throw Error('Replay module missing');
+  resize();choose();
+  loaded=true;
+  frame(performance.now());
+  startup.ready();
+  requestAnimationFrame(renderLoop);
+ }catch(error){
+  loaded=false;
+  console.error('Apex Rush startup',error);
+  startup.fail('Could not prepare the game. Please retry.');
+ }
+},{once:true});
 function renderLoop(){
  const now=performance.now();
  if(now-last>7)frame(now);
@@ -293,7 +307,7 @@ function renderLoop(){
 }
 setInterval(()=>{if(state==='race'&&performance.now()-last>29)frame(performance.now())},16);
 
-addEventListener('resize',resize);resize();choose();requestAnimationFrame(renderLoop)
+addEventListener('resize',resize);
 function openMap(){
  state='map';let stage=route,metres=tracks===mapped?startAt:0;
  const relief=[];

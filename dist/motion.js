@@ -3,13 +3,33 @@ let daylight=false,renderer;
 const miniFleet=new Map();
 const steeringWheel=new Image(),carBuffers=[],buildings=[],sunny=[];
 steeringWheel.src='wheel.webp';
-const engine=Promise.all(['drive.wasm','cab.mesh','hill.mesh','hatch.mesh'].map(async file=>{
+async function readBinary(file){
  const r=await fetch(file);if(!r.ok)throw Error(file);return r.arrayBuffer()
-})).then(async ([bin,...models])=>{
- let api;try{api=(await WebAssembly.instantiate(bin)).instance.exports}catch{api=fallbackEngine()}
+}
+async function loadBinary(file){
+ let timer;
+ try{
+  const request=readBinary(file);
+  const data=file==='drive.wasm'
+   ?await Promise.race([request,new Promise(resolve=>{timer=setTimeout(()=>resolve(null),5000)})])
+   :await request;
+  if(!data)return null;
+  if(!data.byteLength)throw Error(file);
+  return data;
+ }catch(error){
+  if(file==='drive.wasm')return null;
+  startup.fail('Could not load '+file+'.');
+  throw error;
+ }finally{clearTimeout(timer);startup.progress()}
+}
+const engine=Promise.all(['drive.wasm','cab.mesh','hill.mesh','hatch.mesh'].map(loadBinary)).then(async ([bin,...models])=>{
+ let api;
+ if(bin)try{api=(await WebAssembly.instantiate(bin)).instance.exports}catch{}
+ if(!api)api=fallbackEngine();
  models.forEach((m,i)=>new Uint8Array(api.memory.buffer,api.mesh(i),m.byteLength).set(new Uint8Array(m)));
  renderer=api
 });
+engine.catch(error=>startup.fail('Could not prepare the cars.'));
 function initMaterials(){
  const env=surface(256,128),g=env.getContext('2d');
  g.drawImage(sky,0,0,1254,411,0,0,256,91);
